@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Me a Pet</title>
+</head>
+<body>
+
+<label>Please enter the minimum age for the dog:</label>
+<input type="number" class="minAge">
+<button>Find Dogs</button>
+
+<div class="results"></div>
+<script>
+const allDogs = [
+{ dogName: "Abby", breed: "Boxer", age: 4 },
+{ dogName: "Andy", breed: "Terrier, American Pit Bull", age: 6 },
+{ dogName: "Anthony", breed: "Terrier, Pit Bull", age: 7 },
+{ dogName: "Apollo", breed: "Terrier, Pit Bull", age: 4 },
+{ dogName: "Auggie", breed: "Terrier", age: 2 },
+{ dogName: "Axel", breed: "Terrier, American Pit Bull", age: 3 },
+{ dogName: "Bane", breed: "Terrier, Pit Bull", age: 2 },
+{ dogName: "Baranaby", breed: "Terrier", age: 11 },
+{ dogName: "Basil", breed: "Terrier, Staffordshire Bull", age: 2 },
+{ dogName: "Beau", breed: "Terrier, Pit Bull", age: 1 }
+]
+
+const input = document.querySelector(".minAge")
+const button = document.querySelector("button")
+const results = document.querySelector(".results")
+
+button.addEventListener("click", function() {
+const minAge = parseInt(input.value)
+const selectedDogs = []
+allDogs.forEach(function(dog){
+    if(dog.age > minAge){selectedDogs.push(dog)}
+})
+results.innerHTML=""
+    if(selectedDogs.length===0){results.textContent="No dogs found."}
+else{selectedDogs.forEach(function(dog){results.innerHTML += dog.dogName+" - "+dog.breed+" ("+dog.age+" years old)<br>"})}
+})
+</script>
+
+</body>
+</html>
